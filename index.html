@@ -81,6 +81,16 @@ footer p{margin:0 0 6px;max-width:60em}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.help,.last{grid-template-columns:minmax(0,1fr)}.cta{max-width:none}}
 @media(prefers-reduced-motion:no-preference){.msg{animation:in .5s both}.msg:nth-child(3){animation-delay:.08s}.msg:nth-child(4){animation-delay:.16s}.msg:nth-child(5){animation-delay:.24s}.msg:nth-child(6){animation-delay:.32s}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 </style>
+<!-- Pixel da Meta: Página Achados da Luísa -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','897127683459825');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=897127683459825&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -191,10 +201,16 @@ footer p{margin:0 0 6px;max-width:60em}
   aplicar();
   window.addEventListener("hashchange", aplicar);
 
-  // Pixel da Meta: entra aqui na versão final (hospedada fora do Claude),
-  // com o evento "Lead" disparado no clique do botão laranja.
-  document.querySelectorAll(".js-join").forEach(a => a.addEventListener("click", () => {
-    try { window.fbq && window.fbq("track", "Lead"); } catch (e) {}
+  // Pixel da Meta: registra "Lead" quando a pessoa toca no botão do canal,
+  // com o nome do anúncio de onde ela veio. Espera 300 ms para o registro sair antes de abrir o Telegram.
+  document.querySelectorAll(".js-join").forEach(a => a.addEventListener("click", ev => {
+    try {
+      if (window.fbq) {
+        ev.preventDefault();
+        window.fbq("track", "Lead", {content_name: (location.hash || "#direto").slice(1)});
+        setTimeout(() => { location.href = a.href; }, 300);
+      }
+    } catch (e) { location.href = a.href; }
   }));
 }
 </script>
